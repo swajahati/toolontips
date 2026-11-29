@@ -44,8 +44,8 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   }
 
   return pageMetadata({
-    title: tool.name,
-    description: tool.description,
+    title: tool.seoTitle ?? tool.name,
+    description: tool.seoDescription ?? tool.description,
     path: `/${slug}`,
   });
 }

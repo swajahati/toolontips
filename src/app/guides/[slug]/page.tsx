@@ -5,7 +5,6 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { GuideContent } from "@/components/content/GuideContent";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Container } from "@/components/layout/Container";
-import { RelatedTools } from "@/components/related/RelatedTools";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getGuideBySlug, getOtherGuides, guides } from "@/content/guides";
 import { t } from "@/i18n/translations";
@@ -70,7 +69,6 @@ export default async function GuidePage({ params }: GuidePageProps) {
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{guide.title}</h1>
       </div>
       <GuideContent content={guide} />
-      <RelatedTools slugs={guide.relatedTools} />
       <section className="mx-auto mt-14 max-w-3xl">
         <h2 className="text-xl font-bold tracking-tight">{t("guides.relatedGuides")}</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">

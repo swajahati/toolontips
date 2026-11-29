@@ -48,6 +48,9 @@ export const tools: Tool[] = [
       "watermark pdf",
       "stamp pdf",
     ],
+    seoTitle: "Add Watermark to PDF Online — Text or Image",
+    seoDescription:
+      "Add a text or image watermark to PDF pages in your browser. Choose position, opacity and rotation, then download the result.",
   },
   {
     slug: "remove-watermark-pdf",
@@ -69,6 +72,9 @@ export const tools: Tool[] = [
     description: "Rearrange, delete and add PDF pages in your browser, with page thumbnails.",
     categorySlug: "pdf-documents",
     keywords: ["organize pdf", "reorder pdf pages", "delete pdf pages", "add pages to pdf", "sort pdf"],
+    seoTitle: "Organize PDF Pages — Reorder, Delete and Add Pages",
+    seoDescription:
+      "Organize PDF pages in your browser. Rearrange, delete, rotate and add pages with thumbnails, then download the new PDF.",
   },
   {
     slug: "sign-pdf",
@@ -76,6 +82,9 @@ export const tools: Tool[] = [
     description: "Type, draw or upload your signature and place it on a PDF in your browser.",
     categorySlug: "pdf-documents",
     keywords: ["sign pdf", "esign pdf", "add signature to pdf", "digital signature pdf", "sign document"],
+    seoTitle: "Sign PDF Online — Type, Draw or Upload a Signature",
+    seoDescription:
+      "Sign a PDF in your browser. Type your name, draw a signature or upload an image, place it on the page and download the signed PDF.",
   },
   {
     slug: "compare-pdf",
@@ -98,6 +107,9 @@ export const tools: Tool[] = [
     description: "Convert a DOCX Word document to PDF in your browser, without uploading it.",
     categorySlug: "pdf-documents",
     keywords: ["word to pdf", "docx to pdf", "convert docx to pdf", "word document to pdf"],
+    seoTitle: "DOCX to PDF Converter — Convert Word to PDF Online",
+    seoDescription:
+      "Convert DOCX to PDF in your browser with no upload or sign-up. Check fonts, links and layout, then download the finished PDF.",
   },
   {
     slug: "pdf-to-excel",
@@ -135,6 +147,9 @@ export const tools: Tool[] = [
     description: "Rotate all pages or selected pages by 90, 180 or 270 degrees, with page thumbnails.",
     categorySlug: "pdf-documents",
     keywords: ["turn pdf pages", "rotate pdf pages", "landscape pdf", "fix pdf orientation"],
+    seoTitle: "Rotate PDF Pages Online — Free PDF Rotator",
+    seoDescription:
+      "Rotate all or selected PDF pages by 90, 180 or 270 degrees. Preview pages and download the rotated PDF from your browser.",
   },
   {
     slug: "compress-image",

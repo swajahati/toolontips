@@ -334,6 +334,7 @@
     "title": "Practical guides",
     "description": "Short, useful guides for everyday document work. No sign-up and no fluff, just clear steps and honest limits.",
     "readGuide": "Read guide",
+    "openTool": "Open {name}",
     "relatedGuides": "More guides",
     "relatedTools": "Related tools",
     "updated": "Updated"

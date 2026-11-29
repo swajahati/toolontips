@@ -3,7 +3,7 @@ import type { GuideContent } from "./types";
 export const docxToPdfGuide: GuideContent = {
   slug: "docx-to-pdf-guide",
   title: "How to Convert DOCX to PDF",
-  description: "Convert a Word DOCX file to PDF in the browser and check layout, fonts, links, and accessibility before sharing.",
+  description: "Learn how to convert DOCX to PDF in your browser. Check fonts, tables, links and page breaks before you share the finished file.",
   intro: "Sending a DOCX file does not guarantee that the recipient sees the layout you designed. Their version of Word, installed fonts, and page setup can all change the result. A PDF freezes the pages so the document looks the same on most devices. Browser conversion is convenient because it happens on your machine: you choose the DOCX, the tool builds the PDF locally, and you download the finished file. The tricky part is fidelity. Styles, embedded fonts, tables, and headers may shift when another renderer rebuilds the page, so a quick review before sharing saves embarrassing surprises.",
   sections: [
     {

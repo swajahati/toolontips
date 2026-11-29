@@ -12,6 +12,8 @@ export interface Tool {
   description: string;
   categorySlug: string;
   keywords: string[];
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export interface Country {

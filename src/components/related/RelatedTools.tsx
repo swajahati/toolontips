@@ -10,7 +10,7 @@ export function RelatedTools({ slugs }: { slugs: string[] }) {
   if (related.length === 0) return null;
 
   return (
-    <section className="mx-auto mt-12 max-w-3xl">
+    <section className="mt-12">
       <h2 className="text-xl font-bold tracking-tight">{t("related.title")}</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {related.map((tool) => (

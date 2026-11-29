@@ -1,4 +1,5 @@
 import { ToolCard } from "@/components/related/ToolCard";
+import { ButtonLink } from "@/components/ui/Button";
 import type { GuideContent } from "@/content/guides/types";
 import { formatDate } from "@/i18n/format";
 import { t } from "@/i18n/translations";
@@ -15,6 +16,13 @@ export function GuideContent({ content }: { content: GuideContent }) {
       <p className="mt-3 text-xs text-muted">
         {t("guides.updated")}: {formatDate(content.updated, "en-US")}
       </p>
+      {relatedTools[0] && (
+        <div className="mt-5">
+          <ButtonLink href={`/${relatedTools[0].slug}`} variant="secondary">
+            {t("guides.openTool", { name: relatedTools[0].name })}
+          </ButtonLink>
+        </div>
+      )}
 
       <div className="mt-10 space-y-10">
         {content.sections.map((section) => (

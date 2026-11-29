@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Container } from "@/components/layout/Container";
@@ -7,7 +8,12 @@ import { ToolCard } from "@/components/related/ToolCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { guides } from "@/content/guides";
 import { t } from "@/i18n/translations";
-import { getCategoryBySlug, getToolsForCategory, isCategoryPublished } from "@/lib/registry";
+import {
+  getCategoryBySlug,
+  getPublishedCategories,
+  getToolsForCategory,
+  isCategoryPublished,
+} from "@/lib/registry";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 
@@ -46,6 +52,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const relatedGuides = guides.filter((guide) =>
     guide.relatedTools.some((toolSlug) => toolSlugs.has(toolSlug)),
   );
+  const otherCategories = getPublishedCategories().filter((item) => item.slug !== slug);
 
   return (
     <Container className="py-10">
@@ -82,6 +89,22 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </div>
       </section>
       <GuideLinks guides={relatedGuides} />
+      {otherCategories.length > 0 && (
+        <section className="mx-auto mt-14 max-w-3xl">
+          <h2 className="text-xl font-bold tracking-tight">{t("category.otherAreas")}</h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {otherCategories.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/category/${item.slug}`}
+                className="rounded-xl border border-border bg-surface p-4 text-sm font-semibold hover:text-primary"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </Container>
   );
 }

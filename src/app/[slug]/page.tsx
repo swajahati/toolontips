@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ToolContent } from "@/components/content/ToolContent";
@@ -81,6 +82,13 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <ToolComponent tool={tool} />
       </div>
       <ToolContent content={content} />
+      {category && isCategoryPublished(category.slug) && (
+        <p className="mx-auto mt-10 max-w-3xl text-sm text-muted">
+          <Link href={`/category/${category.slug}`} className="font-semibold text-primary hover:underline">
+            {t("category.viewAll", { name: category.name })}
+          </Link>
+        </p>
+      )}
       <GuideLinks guides={relatedGuides} />
       <div className="mx-auto mt-14 max-w-3xl">
         <AdSlot />

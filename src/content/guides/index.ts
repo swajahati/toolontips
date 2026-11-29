@@ -28,5 +28,15 @@ export function getGuideBySlug(slug: string): GuideContent | undefined {
 }
 
 export function getOtherGuides(slug: string, limit = 3): GuideContent[] {
-  return guides.filter((guide) => guide.slug !== slug).slice(0, limit);
+  const currentTools = new Set(getGuideBySlug(slug)?.relatedTools ?? []);
+
+  return guides
+    .filter((guide) => guide.slug !== slug)
+    .map((guide) => ({
+      guide,
+      sharedTools: guide.relatedTools.filter((toolSlug) => currentTools.has(toolSlug)).length,
+    }))
+    .sort((a, b) => b.sharedTools - a.sharedTools)
+    .slice(0, limit)
+    .map(({ guide }) => guide);
 }

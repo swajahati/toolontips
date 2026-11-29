@@ -51,6 +51,8 @@
   "category": {
     "breadcrumb": "Categories",
     "toolsTitle": "Tools in this area",
+    "otherAreas": "Other tool areas",
+    "viewAll": "See all {name} tools",
     "empty": "Tools for this area are being added one at a time.",
     "loading": "Loading this area…",
     "count": "{count} tools available",

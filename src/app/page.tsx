@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, LockKeyhole, Sparkles } from "lucide-react";
 import { ToolCard } from "@/components/related/ToolCard";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { GlobalSearch } from "@/components/search/GlobalSearch";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -12,6 +13,7 @@ import { categories } from "@/config/categories";
 import { siteConfig } from "@/config/site";
 import { t } from "@/i18n/translations";
 import { getPopularTools, getToolsForCategory, isCategoryPublished } from "@/lib/registry";
+import { homePageJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -25,6 +27,7 @@ export default function HomePage() {
 
   return (
     <Container className="py-10 sm:py-14">
+      <JsonLd data={homePageJsonLd()} />
       <section className="rounded-3xl border border-border bg-accent-soft px-5 py-12 text-center sm:px-10">
         <Badge>{t("home.eyebrow")}</Badge>
         <h1 className="mx-auto mt-5 max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
@@ -109,10 +112,13 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="mt-14">
-        <Link href="/about" className="text-sm font-semibold text-primary hover:underline">
+      <section className="mt-14 flex flex-wrap gap-6 text-sm font-semibold text-primary">
+        <Link href="/about" className="hover:underline">
           {t("common.learnMore")}
         </Link>
+        <a href={`mailto:${siteConfig.owner.email}`} className="hover:underline">
+          {t("home.emailUs")}
+        </a>
       </section>
     </Container>
   );

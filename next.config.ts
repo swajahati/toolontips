@@ -13,6 +13,7 @@ const scriptSources = [
   "https://pagead2.googlesyndication.com",
   "https://tpc.googlesyndication.com",
   "https://adservice.google.com",
+  "https://*.adtrafficquality.google",
   "https://cdn.jsdelivr.net",
 ];
 
@@ -27,8 +28,8 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   `script-src ${scriptSources.join(" ")}${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "worker-src 'self' blob:",
-  "connect-src 'self' https://www.google.com https://www.gstatic.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co blob:",
-  "frame-src 'self' blob: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://tpc.googlesyndication.com",
+  "connect-src 'self' https://www.google.com https://www.gstatic.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co blob:",
+  "frame-src 'self' blob: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://*.adtrafficquality.google",
 ].join("; ");
 
 const nextConfig: NextConfig = {
@@ -70,6 +71,12 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: contentSecurityPolicy },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Link",
+            value:
+              '<https://toolsontip.com/llms.txt>; rel="describedby", <https://toolsontip.com/index.md>; rel="alternate"; type="text/markdown"',
+          },
+          { key: "Vary", value: "Accept, Accept-Encoding" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           {
             key: "Permissions-Policy",

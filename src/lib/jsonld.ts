@@ -1,5 +1,7 @@
 import { siteConfig } from "@/config/site";
 import type { GuideContent } from "@/content/guides/types";
+import { t } from "@/i18n/translations";
+import { getPopularTools, getPublishedCategories } from "@/lib/registry";
 import { absoluteUrl } from "@/lib/seo";
 import type { Tool } from "@/types";
 
@@ -25,6 +27,65 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
+    description: siteConfig.description,
+    email: siteConfig.owner.email,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: siteConfig.owner.email,
+        availableLanguage: ["en"],
+      },
+    ],
+  };
+}
+
+export function homePageJsonLd() {
+  const popular = getPopularTools(6);
+  const categories = getPublishedCategories();
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        name: `${siteConfig.name} | ${t("site.defaultTitle")}`,
+        description: siteConfig.description,
+        url: siteConfig.url,
+        inLanguage: siteConfig.locale,
+        isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.url },
+      },
+      {
+        "@type": "Service",
+        name: "Free online tools",
+        description:
+          "Free browser-based tools for PDFs, images, finance, text and everyday tasks, with no sign-up.",
+        provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+        areaServed: "Worldwide",
+        availableLanguage: ["en"],
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      },
+      {
+        "@type": "ItemList",
+        name: "Popular tools",
+        itemListElement: popular.map((tool, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: tool.name,
+          url: absoluteUrl(`/${tool.slug}`),
+        })),
+      },
+      {
+        "@type": "ItemList",
+        name: "Tool areas",
+        itemListElement: categories.map((category, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: category.name,
+          url: absoluteUrl(`/category/${category.slug}`),
+        })),
+      },
+    ],
   };
 }
 

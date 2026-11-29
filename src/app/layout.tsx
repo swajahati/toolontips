@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import { AdSenseLoader } from "@/components/ads/AdSenseLoader";
+import { WebMcpTools } from "@/components/agent/WebMcpTools";
 import { ConsentBanner } from "@/components/ads/ConsentBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -63,14 +63,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <ConsentBanner />
           <AdSenseLoader />
+          <WebMcpTools />
           <JsonLd data={[websiteJsonLd(), organizationJsonLd()]} />
         </ThemeProvider>
       </body>
-      <Script
-        async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7213784644451419"
-        crossOrigin="anonymous"
-      />
     </html>
   );
 }

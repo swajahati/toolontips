@@ -33,12 +33,6 @@ export function AdSlot({ className = "" }: { className?: string }) {
       return;
     }
 
-    const script = document.querySelector<HTMLScriptElement>("script[data-adsense-loader]");
-    if (script?.dataset.adsenseLoaded === "true") {
-      push();
-      return;
-    }
-
     window.addEventListener(ADSENSE_LOADED_EVENT, push);
     return () => window.removeEventListener(ADSENSE_LOADED_EVENT, push);
   }, [consent?.ads]);

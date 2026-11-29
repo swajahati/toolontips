@@ -27,9 +27,8 @@ export function AdSenseLoader() {
     script.async = true;
     script.crossOrigin = "anonymous";
     script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adConfig.publisherId)}`;
-    script.dataset.adsenseLoader = "true";
+    script.id = "toolontips-adsense-script";
     script.addEventListener("load", () => {
-      script.dataset.adsenseLoaded = "true";
       announce();
     });
     document.head.appendChild(script);

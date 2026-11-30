@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import { DownloadButton } from "@/components/tool/DownloadButton";
 import { OptionsPanel } from "@/components/tool/OptionsPanel";
+import { NextSteps } from "@/components/related/NextSteps";
 import { ResultPanel } from "@/components/tool/ResultPanel";
 import { StatusMessage } from "@/components/tool/StatusMessage";
-import type { ToolStatus } from "@/types";
+import type { Tool, ToolStatus } from "@/types";
 
 interface ToolShellProps {
+  tool: Tool;
   title: string;
   description: string;
   status: ToolStatus;
@@ -20,6 +22,7 @@ interface ToolShellProps {
 }
 
 export function ToolShell({
+  tool,
   title,
   description,
   status,
@@ -60,6 +63,7 @@ export function ToolShell({
       </div>
 
       {privacyNote && <p className="mt-4 text-xs text-muted">{privacyNote}</p>}
+      {status === "success" && <NextSteps tool={tool} />}
     </section>
   );
 }

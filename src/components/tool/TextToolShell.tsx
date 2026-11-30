@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { NextSteps } from "@/components/related/NextSteps";
 import { CopyButton } from "@/components/tool/CopyButton";
 import { StatusMessage } from "@/components/tool/StatusMessage";
 import { t } from "@/i18n/translations";
@@ -61,6 +62,7 @@ export function TextToolShell({
         </div>
       </div>
       <p className="mt-4 text-xs leading-6 text-muted">{privacyNote}</p>
+      {status === "success" && <NextSteps tool={tool} />}
     </section>
   );
 }

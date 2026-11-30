@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { NextSteps } from "@/components/related/NextSteps";
 import { StatusMessage } from "@/components/tool/StatusMessage";
 import { t } from "@/i18n/translations";
 import type { Tool, ToolStatus } from "@/types";
@@ -43,6 +44,7 @@ export function CalculatorShell({
       </div>
       {note && <p className="mt-4 text-sm leading-7 text-muted">{note}</p>}
       <p className="mt-4 text-xs leading-6 text-muted">{privacyNote}</p>
+      {status === "success" && <NextSteps tool={tool} />}
     </section>
   );
 }

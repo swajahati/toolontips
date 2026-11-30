@@ -51,6 +51,7 @@ export function WordToPdfTool({ tool }: { tool: Tool }) {
 
   return (
     <ToolShell
+      tool={tool}
       title={tool.name}
       description={tool.description}
       status={status}

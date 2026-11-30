@@ -282,6 +282,54 @@
   "toolFaq": {
     "title": "Frequently asked questions"
   },
+  "toolHow": {
+    "title": "How it works",
+    "pdf": {
+      "oneTitle": "Add your PDF",
+      "oneBody": "Choose the PDF you want to use with {name}. The file is read in this browser tab.",
+      "twoTitle": "Set your options",
+      "twoBody": "Use the controls to tell {name} what should change, then run the tool.",
+      "threeTitle": "Check and download",
+      "threeBody": "Review the preview or summary, then save the finished file to your device."
+    },
+    "image": {
+      "oneTitle": "Choose your image",
+      "oneBody": "Add a JPG, PNG or WebP image. {name} reads it on your device.",
+      "twoTitle": "Choose the settings",
+      "twoBody": "Set the size, format or crop you need, then preview the change.",
+      "threeTitle": "Save the result",
+      "threeBody": "Check the preview, then download the finished image."
+    },
+    "finance": {
+      "oneTitle": "Enter your numbers",
+      "oneBody": "Choose your country or region where needed, then fill in the figures for {name}.",
+      "twoTitle": "Review the estimate",
+      "twoBody": "The result shows the assumptions used. Change an input to compare another scenario.",
+      "threeTitle": "Check the assumptions",
+      "threeBody": "Read the source and date notes before you use the result for a real decision."
+    },
+    "health": {
+      "oneTitle": "Answer the questions",
+      "oneBody": "Enter the answers you already know. {name} calculates the score in your browser.",
+      "twoTitle": "See where you sit",
+      "twoBody": "The result follows a published question set and shows the limits of that score.",
+      "threeTitle": "Talk to a professional",
+      "threeBody": "A screening result is not a diagnosis. Discuss it with a qualified healthcare professional."
+    },
+    "text": {
+      "oneTitle": "Add your text",
+      "oneBody": "Type or paste your text into {name}. It stays in this browser tab.",
+      "twoTitle": "Run the tool",
+      "twoBody": "Choose the options you need and apply them to your text.",
+      "threeTitle": "Copy or download",
+      "threeBody": "Check the result, then copy or save it on your device."
+    }
+  },
+  "nextSteps": {
+    "title": "What would you like to do next?",
+    "body": "Keep working with your result. These tools open in a new task on the same site.",
+    "open": "Open {name}"
+  },
   "ads": {
     "label": "Advertisement"
   },

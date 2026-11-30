@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { ToolAdLayout } from "@/components/ads/ToolAdLayout";
 import { ToolContent } from "@/components/content/ToolContent";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Container } from "@/components/layout/Container";
@@ -59,6 +60,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   if (!tool || !content || !ToolComponent) notFound();
 
   const category = getCategoryBySlug(tool.categorySlug);
+  const adsAllowed = slug !== "photo-editor";
   const relatedGuides = guides.filter((guide) => guide.relatedTools.includes(slug));
   const breadcrumbs = [
     { name: t("breadcrumb.home"), path: "/" },
@@ -78,10 +80,18 @@ export default async function ToolPage({ params }: ToolPageProps) {
           breadcrumbJsonLd(breadcrumbs),
         ]}
       />
-      <div className="mt-8">
-        <ToolComponent tool={tool} />
-      </div>
-      <ToolContent content={content} />
+      {adsAllowed ? (
+        <ToolAdLayout>
+          <div className="mt-8">
+            <ToolComponent tool={tool} />
+          </div>
+        </ToolAdLayout>
+      ) : (
+        <div className="mt-8">
+          <ToolComponent tool={tool} />
+        </div>
+      )}
+      <ToolContent content={content} tool={tool} />
       {category && isCategoryPublished(category.slug) && (
         <p className="mx-auto mt-10 max-w-3xl text-sm text-muted">
           <Link href={`/category/${category.slug}`} className="font-semibold text-primary hover:underline">
@@ -90,9 +100,11 @@ export default async function ToolPage({ params }: ToolPageProps) {
         </p>
       )}
       <GuideLinks guides={relatedGuides} />
-      <div className="mx-auto mt-14 max-w-3xl">
-        <AdSlot />
-      </div>
+      {adsAllowed && (
+        <div className="mx-auto mt-14 max-w-3xl">
+          <AdSlot />
+        </div>
+      )}
     </Container>
   );
 }

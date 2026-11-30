@@ -41,5 +41,8 @@
     "tailwindcss": "4.3.3",
     "tesseract.js-core": "^7.0.0",
     "typescript": "^5"
+  },
+  "overrides": {
+    "flatted": "3.5.0"
   }
 }

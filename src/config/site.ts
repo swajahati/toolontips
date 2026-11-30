@@ -7,7 +7,7 @@ export const siteConfig = {
   locale: "en",
   direction: "ltr" as const,
   defaultCountry: "US",
-  lastUpdated: "2026-11-24",
+  lastUpdated: "2026-11-29",
   copyrightYear: 2026,
   adsenseId: process.env.NEXT_PUBLIC_ADSENSE_ID ?? "ca-pub-7213784644451419",
   owner: {

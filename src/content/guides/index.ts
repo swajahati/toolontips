@@ -1,9 +1,11 @@
+import { addWatermarkToPdfGuide } from "./add-watermark-to-pdf";
 import { docxToPdfGuide } from "./docx-to-pdf-guide";
 import { compareTwoPdfVersionsGuide } from "./compare-two-pdf-versions";
 import { compressPdfWithoutLosingTextGuide } from "./compress-pdf-without-losing-text";
 import { makeScannedPdfSearchableGuide } from "./make-scanned-pdf-searchable";
 import { mergeAndSplitPdfsGuide } from "./merge-and-split-pdfs";
 import { organizePdfPagesGuide } from "./organize-pdf-pages";
+import { rotatePdfPagesGuide } from "./rotate-pdf-pages";
 import { pdfPasswordSafetyGuide } from "./pdf-password-safety";
 import { pdfTablesToExcelGuide } from "./pdf-tables-to-excel";
 import { removeSimpleTextWatermarkGuide } from "./remove-simple-text-watermark";
@@ -14,9 +16,11 @@ export const guides: GuideContent[] = [
   pdfPasswordSafetyGuide,
   compressPdfWithoutLosingTextGuide,
   organizePdfPagesGuide,
+  rotatePdfPagesGuide,
   mergeAndSplitPdfsGuide,
   signPdfInBrowserGuide,
   removeSimpleTextWatermarkGuide,
+  addWatermarkToPdfGuide,
   compareTwoPdfVersionsGuide,
   makeScannedPdfSearchableGuide,
   pdfTablesToExcelGuide,

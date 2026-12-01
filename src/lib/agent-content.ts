@@ -40,6 +40,10 @@ const staticPages: Record<string, StaticPage> = {
     title: "Disclaimer",
     description: "Finance, tax and health tools on Toolontips are informational only.",
   },
+  "/editorial-policy": {
+    title: "Editorial Policy",
+    description: "How Toolontips writes, checks, corrects and updates its pages.",
+  },
   "/guides": {
     title: "Practical guides",
     description: "Original step-by-step guides for everyday document and tool work.",
@@ -113,6 +117,7 @@ function homeMarkdown(): string {
     `- ${markdownLink("Privacy Policy", "/privacy")}: Cookies and Google advertising disclosure.`,
     `- ${markdownLink("Terms of Use", "/terms")}: Rules for using the site.`,
     `- ${markdownLink("Disclaimer", "/disclaimer")}: Finance, tax and health information limits.`,
+    `- ${markdownLink("Editorial Policy", "/editorial-policy")}: How pages are written, checked and corrected.`,
     `\nPrivacy note: ${staticPages["/"].note ?? ""}\n`,
   ];
 

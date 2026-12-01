@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
     "/disclaimer",
+    "/editorial-policy",
     "/guides",
     ...guides.map((guide) => `/guides/${guide.slug}`),
     ...getPublishedCategories().map((category) => `/category/${category.slug}`),

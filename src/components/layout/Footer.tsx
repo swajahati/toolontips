@@ -86,6 +86,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/editorial-policy" className="hover:text-foreground">
+                  {t("nav.editorialPolicy")}
+                </Link>
+              </li>
+              <li>
                 <CookieSettingsButton />
               </li>
             </ul>
